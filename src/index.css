@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default fallback tokens (Violet Studio Light) - dynamically updated for all 24 Light & Dark themes */
+:root {
+  color-scheme: light;
+  --th-font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --th-font-display: 'Fraunces', Georgia, serif;
+  --th-font-editorial-style: italic;
+  --th-bg: 246 244 255;
+  --th-section: 237 233 254;
+  --th-surface: 255 255 255;
+  --th-inset: 245 243 255;
+  --th-elevated: 233 228 252;
+  --th-border: 221 214 254;
+  --th-text: 17 24 39;
+  --th-muted: 71 85 105;
+  --th-subtle: 100 116 139;
+  --th-accent: 124 58 237;
+  --th-accent-hover: 109 40 217;
+  --th-accent-fg: 255 255 255;
+  --th-accent-soft: 109 40 217;
+  --th-secondary: 8 145 178;
+  --th-positive: 5 150 105;
+  --th-shadow: 15 23 42;
+  --th-shadow-alpha: 0.08;
+  --th-grad-1: #6D28D9;
+  --th-grad-2: #7C3AED;
+  --th-grad-3: #0891B2;
+  --th-grad-coral-1: #7C3AED;
+  --th-grad-coral-2: #0891B2;
+  --th-grad-coral-3: #6D28D9;
+  --th-grad-em-1: #059669;
+  --th-grad-em-2: #0891B2;
+  --th-grad-em-3: #6D28D9;
+}
+
+body {
+  font-family: var(--th-font-sans);
+  background-color: rgb(var(--th-bg));
+  color: rgb(var(--th-text));
+  transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+}
+
+/* Circular Ripple View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Accessibility: Reduced Motion & High Contrast Modes */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-high-contrast="true"] .clean-card {
+  border-width: 1.5px;
+  border-color: rgb(var(--th-accent) / 0.75);
+}
+
+/* Smooth Theme-Aware Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--th-bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--th-border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--th-accent));
+}
+
+/* Signature Expressive Display Serif */
+.font-editorial {
+  font-family: var(--th-font-display);
+  font-style: var(--th-font-editorial-style);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+.font-display {
+  font-family: var(--th-font-display);
+  font-weight: 400;
+}
+
+/* Theme-Aware Radiant Text Gradients */
+.text-gradient-clear {
+  background: linear-gradient(125deg, var(--th-grad-1) 0%, var(--th-grad-2) 45%, var(--th-grad-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-coral {
+  background: linear-gradient(125deg, var(--th-grad-coral-1) 0%, var(--th-grad-coral-2) 52%, var(--th-grad-coral-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(125deg, var(--th-grad-em-1) 0%, var(--th-grad-em-2) 50%, var(--th-grad-em-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Modern Studio Glass Card Surface with Subtle Specular Lift */
+.clean-card {
+  background: rgb(var(--th-surface) / 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgb(var(--th-border));
+  box-shadow:
+    0 10px 30px -8px rgb(var(--th-shadow) / var(--th-shadow-alpha)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.clean-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--th-accent) / 0.55);
+  box-shadow:
+    0 24px 48px -12px rgb(var(--th-accent) / 0.18),
+    0 10px 26px -6px rgb(var(--th-shadow) / var(--th-shadow-alpha)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Subtle Architectural Grid */
+.bg-obsidian-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgb(var(--th-accent) / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--th-accent) / 0.06) 1px, transparent 1px);
+}
+
+/* Ambient Floating Orb Motion */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.04);
+  }
+}
+
+@keyframes float-slow-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 16s ease-in-out infinite;
+}
+
+.animate-float-slow-reverse {
+  animation: float-slow-reverse 20s ease-in-out infinite;
+}
+
+/* Smooth Marquee Edge Fade */
+.mask-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Custom Theme-Aware Range Slider */
+input[type="range"].clean-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgb(var(--th-border));
+  outline: none;
+}
+
+input[type="range"].clean-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--th-accent));
+  border: 3px solid rgb(var(--th-surface));
+  box-shadow: 0 0 14px rgb(var(--th-accent) / 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+input[type="range"].clean-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: rgb(var(--th-accent-hover));
+}
+
+input[type="range"].clean-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--th-accent));
+  border: 3px solid rgb(var(--th-surface));
+  box-shadow: 0 0 14px rgb(var(--th-accent) / 0.55);
+  cursor: pointer;
+}
