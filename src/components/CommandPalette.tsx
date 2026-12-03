@@ -90,6 +90,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const navItems: CommandItem[] = [
       { id: 'nav-top', group: 'Navigation', label: 'Go to Top / Hero', sublabel: 'Overview & Role Cycler', keywords: 'hero top home start', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('top') },
       { id: 'nav-about', group: 'Navigation', label: 'Core Capabilities (Bento Grid)', sublabel: 'Engineering, Ads, Studio & Live Clock', keywords: 'about expertise bento capabilities', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('about') },
+      { id: 'nav-exp', group: 'Navigation', label: 'Experience, Current Role & Education', sublabel: `${PERSONAL_INFO.currentRole} • ${PERSONAL_INFO.currentCompany}`, keywords: 'experience current role job time tech macmark khas tech education degree bzu', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('experience') },
       { id: 'nav-services', group: 'Navigation', label: 'Services & Deliverables', sublabel: '4 Core Service Pillars', keywords: 'services matrix offerings', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('services') },
       { id: 'nav-projects', group: 'Navigation', label: 'Live Projects & Case Studies', sublabel: `${PROJECTS_DATA.length} Deployed Works`, keywords: 'projects work portfolio case study', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('projects') },
       { id: 'nav-terminal', group: 'Navigation', label: 'Interactive Studio Terminal', sublabel: 'CLI Skills Explorer', keywords: 'terminal cli console bash', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('terminal') },
@@ -121,13 +122,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'act-cv',
         group: 'Quick Actions',
-        label: 'Open Executive CV / Print PDF',
-        sublabel: 'View or save printable resume',
-        keywords: 'cv resume pdf print download profile',
+        label: 'View Interactive CV / Resume',
+        sublabel: 'Experience, Skills, Education & Print',
+        keywords: 'cv resume view profile',
         icon: <FileText className="w-4 h-4 text-th-secondary" />,
         action: () => {
           onClose();
           onOpenProfile();
+        },
+      },
+      {
+        id: 'act-cv-download',
+        group: 'Quick Actions',
+        label: 'Download CV (PDF File)',
+        sublabel: PERSONAL_INFO.cvFileName,
+        keywords: 'download cv resume pdf file',
+        icon: <FileText className="w-4 h-4 text-th-positive" />,
+        action: () => {
+          onClose();
+          const a = document.createElement('a');
+          a.href = PERSONAL_INFO.cvPdfUrl;
+          a.download = PERSONAL_INFO.cvFileName;
+          a.click();
         },
       },
       {

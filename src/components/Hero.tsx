@@ -4,7 +4,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  FileText
+  FileText,
+  Download
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { FontPairingId, ThemeMode, ThemePaletteId } from '../data/themes';
@@ -144,30 +145,36 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-th-surface border border-th-border shadow-clean-sm overflow-hidden"
+              className="flex flex-wrap items-center gap-2.5"
             >
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span className="text-xs font-medium text-th-text shrink-0">
-                Rabia Siddique
-              </span>
-              <span className="text-th-subtle shrink-0">|</span>
-              <div className="h-4 overflow-hidden flex items-center">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={KINETIC_ROLES[roleIndex]}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.28 }}
-                    className="text-xs font-medium text-th-accent-soft whitespace-nowrap"
-                  >
-                    {KINETIC_ROLES[roleIndex]}
-                  </motion.span>
-                </AnimatePresence>
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-th-surface border border-th-border shadow-clean-sm overflow-hidden">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                <span className="text-xs font-medium text-th-text shrink-0">
+                  Rabia Siddique
+                </span>
+                <span className="text-th-subtle shrink-0">|</span>
+                <div className="h-4 overflow-hidden flex items-center">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={KINETIC_ROLES[roleIndex]}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.28 }}
+                      className="text-xs font-medium text-th-accent-soft whitespace-nowrap"
+                    >
+                      {KINETIC_ROLES[roleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
               </div>
+
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-medium text-th-positive">
+                Available for Freelance Projects
+              </span>
             </motion.div>
 
             <motion.h1
@@ -245,8 +252,18 @@ export const Hero: React.FC<HeroProps> = ({
                 className="px-4 py-3 text-xs sm:text-sm font-medium text-th-secondary hover:opacity-80 flex items-center gap-1.5 transition-opacity"
               >
                 <FileText className="w-4 h-4" />
-                <span>Download CV / Profile</span>
+                <span>View CV</span>
               </button>
+
+              <a
+                href={PERSONAL_INFO.cvPdfUrl}
+                download={PERSONAL_INFO.cvFileName}
+                className="px-4 py-2.5 rounded-full bg-th-inset hover:bg-th-elevated border border-th-border text-xs font-medium text-th-text flex items-center gap-1.5 transition-colors"
+                title="Download Rabia Siddique CV (PDF)"
+              >
+                <Download className="w-3.5 h-3.5 text-th-accent-soft" />
+                <span>Download PDF</span>
+              </a>
             </motion.div>
 
             {/* Crisp Metrics Strip */}
@@ -299,11 +316,11 @@ export const Hero: React.FC<HeroProps> = ({
                   </span>
                 </div>
                 <p className="text-xs text-th-muted font-normal mt-0.5 line-clamp-2">
-                  Full-Stack Custom Developer &bull; Meta Ads &bull; Social Media &amp; Creative Editing
+                  Currently: <span className="text-th-text font-medium">{PERSONAL_INFO.currentRole}</span> at {PERSONAL_INFO.currentCompany}
                 </p>
                 <div className="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-th-border">
                   <span className="text-[11px] text-th-positive font-medium">
-                    Open for Remote &amp; Freelance
+                    Available for Freelancing Projects
                   </span>
                   <div className="flex items-center gap-1.5">
                     <a

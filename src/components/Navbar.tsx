@@ -51,10 +51,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'Expertise', href: '#about' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Services', href: '#services' },
     { label: 'Work', href: '#projects' },
     { label: 'Packages', href: '#packages' },
-    { label: 'ROI', href: '#roi' },
     { label: 'FAQ', href: '#faq' },
   ];
 

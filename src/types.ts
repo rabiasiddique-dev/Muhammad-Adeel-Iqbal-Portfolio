@@ -86,3 +86,35 @@ export interface ServiceItem {
   deliverables: string[];
   badge: string;
 }
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  current?: boolean;
+  bullets: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  period: string;
+  location?: string;
+}
+
+export interface TechnicalSkillGroup {
+  id: string;
+  label: string;
+  items: string[];
+}
+
+export interface CvProjectItem {
+  id: string;
+  title: string;
+  stack: string;
+  description: string;
+  liveUrl?: string;
+}

@@ -6,6 +6,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { BentoGrid } from './components/BentoGrid';
+import { ExperienceSection } from './components/ExperienceSection';
 import { ServicesMatrix } from './components/ServicesMatrix';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
 import { InteractiveTerminal } from './components/InteractiveTerminal';
@@ -227,6 +228,11 @@ export function App() {
         />
 
         <BentoGrid onContactClick={handleContactClick} />
+
+        <ExperienceSection
+          onContactClick={handleContactClick}
+          onOpenProfile={() => setProfileOpen(true)}
+        />
 
         <ServicesMatrix onSelectService={handleSelectService} />
 

@@ -1,16 +1,31 @@
-import { FaqItem, PackageTier, Project, ServiceItem, Testimonial } from '../types';
+import {
+  CvProjectItem,
+  EducationItem,
+  ExperienceItem,
+  FaqItem,
+  PackageTier,
+  Project,
+  ServiceItem,
+  TechnicalSkillGroup,
+  Testimonial
+} from '../types';
 
 export const PERSONAL_INFO = {
   name: "Rabia Siddique",
   shortName: "Rabia Siddique",
   monogram: "RS",
   avatar: "/images/rabia-profile.jpg",
-  role: "Full-Stack Custom Developer | Meta Ads Specialist | Creative Producer",
+  cvPdfUrl: "/cv/Rabia-Siddique-CV.pdf",
+  cvFileName: "Rabia-Siddique-CV.pdf",
+  role: "Web & Digital Marketing Specialist — Frontend Developer",
+  currentRole: "Web & Digital Marketing Specialist",
+  currentCompany: "Time Tech Software / Macmark Real Estate & Marketing",
+  currentPeriod: "Sep 2024 – Present",
   experienceYears: "1.5+",
   tagline: "Building High-Performance Custom Web Applications & Scaling Brands with Meta Ads and Viral Content.",
-  bio: "I'm Rabia Siddique — specializing in modern full-stack web applications, high-converting Meta Ads campaigns, social media & client management, and high-retention Canva & CapCut visual content.",
-  location: "Pakistan (Remote Worldwide)",
-  status: "Available for Custom Projects & Remote Contracts",
+  bio: "Dual-skilled professional with hands-on experience in both social media management and frontend development. Proficient in creating engaging content, managing multiple platforms, designing graphics, and building responsive web applications using React, Node.js, and MongoDB.",
+  location: "Islamabad, Pakistan (Remote & Freelance Worldwide)",
+  status: "Available for Freelancing Projects & Remote Contracts",
   timezone: "PKT (UTC +5)",
   email: "rabiasiddique.dev@gmail.com",
   phone: "03279605058",
@@ -478,5 +493,101 @@ export const FAQ_DATA: FaqItem[] = [
     category: "Process",
     question: "How do we get started and what are the payment milestones?",
     answer: "Simply click 'Let’s Collaborate' or message me on WhatsApp with your goals. After a quick discovery chat, you receive a clear scope, timeline, and milestone plan (typically 50% kickoff, 50% upon delivery for custom dev, or monthly retainer for growth)."
+  }
+];
+
+export const EXPERIENCE_DATA: ExperienceItem[] = [
+  {
+    id: "exp-current",
+    role: "Web & Digital Marketing Specialist",
+    company: "Time Tech Software / Macmark Real Estate & Marketing",
+    period: "Sep 2024 – Present",
+    location: "Islamabad, Pakistan",
+    current: true,
+    bullets: [
+      "Running and optimizing Meta Ads campaigns to drive lead generation and brand awareness.",
+      "Managing and handling social media pages, creating content, and engaging with the online community.",
+      "Developing and maintaining responsive websites, ensuring smooth functionality and UI/UX.",
+      "Handling various IT-related tasks, troubleshooting, and providing technical support as required."
+    ]
+  },
+  {
+    id: "exp-intern",
+    role: "Frontend Developer Intern",
+    company: "Khas Tech Solutions",
+    period: "Nov 2025 – May 2026",
+    location: "Islamabad, Pakistan",
+    bullets: [
+      "Developed Appgrid (SaaS AI tools platform) with polished UI/UX.",
+      "Deployed projects on Vercel with zero-downtime releases via GitHub.",
+      "Used AI tools (ChatGPT, Copilot) to speed debugging and code review."
+    ]
+  }
+];
+
+export const EDUCATION_DATA: EducationItem[] = [
+  {
+    id: "edu-bsit",
+    institution: "Bahauddin Zakariya University",
+    degree: "B.Sc. Information Technology (BSIT) – CGPA: 3.48 / 4.0",
+    period: "Sep 2021 – Jul 2025",
+    location: "Multan, Pakistan"
+  },
+  {
+    id: "edu-tevta",
+    institution: "PBTE / TEVTA",
+    degree: "6 Months Certificate in Computer Applications",
+    period: "Sep 2019 – Feb 2020"
+  }
+];
+
+export const TECHNICAL_SKILLS_DATA: TechnicalSkillGroup[] = [
+  {
+    id: "sk-frontend",
+    label: "Frontend",
+    items: ["React", "HTML5", "CSS3", "JavaScript", "TypeScript", "Tailwind CSS", "Responsive UI/UX Design"]
+  },
+  {
+    id: "sk-backend",
+    label: "Backend & Databases",
+    items: ["Node.js", "Express", "MongoDB", "MS SQL", "REST APIs", "JWT Authentication & RBAC"]
+  },
+  {
+    id: "sk-marketing",
+    label: "Marketing & Tools",
+    items: ["Meta Ads Manager", "SEO", "Git", "GitHub", "Vercel", "Canva", "CapCut", "InShot"]
+  },
+  {
+    id: "sk-ai",
+    label: "AI & Productivity",
+    items: ["MS Office", "ChatGPT", "GitHub Copilot (Debugging & Code Review)"]
+  }
+];
+
+export const CV_SYSTEM_PROJECTS: CvProjectItem[] = [
+  {
+    id: "cv-elms",
+    title: "Employee Leave Management System (FYP)",
+    stack: "React • Node.js • MS SQL • JWT",
+    description: "Secure HR system with RBAC (Admin/Manager/Employee), leave workflows, approval flows, and history tracking."
+  },
+  {
+    id: "cv-sms",
+    title: "Society Management System",
+    stack: "React • Node.js • MongoDB • REST APIs",
+    description: "Dashboard for blocks, flats, clients, agreements, bookings, expense reports, and real-time notifications."
+  },
+  {
+    id: "cv-khawab",
+    title: "Khawab Ghar (Real Estate Website)",
+    stack: "React • Node.js • MongoDB",
+    description: "Real estate platform featuring advanced property listing, comprehensive search filters, responsive UI/UX, and visit scheduling."
+  },
+  {
+    id: "cv-terracore",
+    title: "TerraCoreMinex (Minerals & Mines)",
+    stack: "Portfolio Web • Performance & SEO",
+    description: "Corporate portfolio website for a minerals and mining company showcasing products, services, and optimized SEO presence.",
+    liveUrl: "https://terracoreminex.com"
   }
 ];
