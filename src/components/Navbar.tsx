@@ -4,7 +4,7 @@ import { Menu, X, ArrowUpRight, MessageCircle, FileText, Search } from 'lucide-r
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { FontPairingId, ThemeMode, ThemePaletteId } from '../data/themes';
 import { ThemeSwitcher } from './ThemeSwitcher';
-import { ProtectedAvatar } from './ProtectedAvatar';
+import { MonogramAvatar } from './ProtectedAvatar';
 
 interface NavbarProps {
   onContactClick: () => void;
@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-th-accent to-th-secondary p-[1.5px] shadow-clean-sm group-hover:scale-105 transition-transform duration-300">
-              <ProtectedAvatar className="w-full h-full rounded-full bg-th-bg" />
+              <MonogramAvatar className="w-full h-full rounded-full" textClassName="text-sm font-medium" />
             </div>
             <div className="flex flex-col">
               <span className="font-medium text-[15px] tracking-tight text-th-text leading-snug">

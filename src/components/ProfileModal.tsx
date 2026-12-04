@@ -20,7 +20,7 @@ import {
   PERSONAL_INFO,
   TECHNICAL_SKILLS_DATA
 } from '../data/portfolioData';
-import { ProtectedAvatar } from './ProtectedAvatar';
+import { MonogramAvatar } from './ProtectedAvatar';
 
 interface ProfileModalProps {
   open: boolean;
@@ -51,7 +51,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({ open, onClose }) => 
             {/* Top Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-th-border print:hidden">
               <div className="flex items-center gap-3">
-                <ProtectedAvatar className="w-11 h-11 rounded-xl border border-th-accent/40 shrink-0" />
+                <MonogramAvatar className="w-11 h-11 rounded-xl border border-th-accent/40 shrink-0" textClassName="text-base font-medium" />
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-display text-lg sm:text-xl text-th-text tracking-tight">
