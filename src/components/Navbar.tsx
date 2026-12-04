@@ -4,6 +4,7 @@ import { Menu, X, ArrowUpRight, MessageCircle, FileText, Search } from 'lucide-r
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { FontPairingId, ThemeMode, ThemePaletteId } from '../data/themes';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { ProtectedAvatar } from './ProtectedAvatar';
 
 interface NavbarProps {
   onContactClick: () => void;
@@ -73,11 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-th-accent to-th-secondary p-[1.5px] shadow-clean-sm group-hover:scale-105 transition-transform duration-300">
-              <img
-                src={PERSONAL_INFO.avatar}
-                alt={PERSONAL_INFO.name}
-                className="w-full h-full rounded-full object-cover object-[50%_18%] bg-th-bg"
-              />
+              <ProtectedAvatar className="w-full h-full rounded-full bg-th-bg" />
             </div>
             <div className="flex flex-col">
               <span className="font-medium text-[15px] tracking-tight text-th-text leading-snug">

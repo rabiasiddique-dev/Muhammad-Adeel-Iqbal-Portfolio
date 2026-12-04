@@ -14,6 +14,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { ProtectedAvatar } from './ProtectedAvatar';
 import {
   VercelIcon,
   GitHubAppIcon,
@@ -145,13 +146,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
             </div>
 
-            {/* Personal Contact Header with Photo */}
+            {/* Personal Contact Header with Protected Photo */}
             <div className="flex items-center gap-4 pb-5 border-b border-th-border">
-              <img
-                src={PERSONAL_INFO.avatar}
-                alt={PERSONAL_INFO.name}
-                className="w-14 h-14 rounded-2xl object-cover object-[50%_18%] border border-th-accent/40 shadow-clean-sm shrink-0"
-              />
+              <ProtectedAvatar className="w-14 h-14 rounded-2xl border border-th-accent/40 shadow-clean-sm shrink-0" />
               <div>
                 <h3 className="font-display text-xl text-th-text tracking-tight">
                   {PERSONAL_INFO.name}
