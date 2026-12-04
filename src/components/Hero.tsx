@@ -10,7 +10,7 @@ import {
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { FontPairingId, ThemeMode, ThemePaletteId } from '../data/themes';
 import { ThemeSwitcher } from './ThemeSwitcher';
-import { MonogramAvatar } from './ProtectedAvatar';
+import { ProtectedAvatar } from './ProtectedAvatar';
 import {
   VercelIcon,
   GitHubAppIcon,
@@ -298,7 +298,7 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="clean-card rounded-3xl p-4 flex items-center gap-4">
               <div className="relative shrink-0">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-th-accent/40 shadow-clean-sm">
-                  <MonogramAvatar className="w-full h-full" textClassName="text-2xl sm:text-3xl" />
+                  <ProtectedAvatar className="w-full h-full" />
                 </div>
                 <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-th-surface" title="Available for work" />
               </div>

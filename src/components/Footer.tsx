@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { MonogramAvatar } from './ProtectedAvatar';
+import { ProtectedAvatar } from './ProtectedAvatar';
 import {
   VercelIcon,
   GitHubAppIcon,
@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
           <div className="space-y-2 max-w-md">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-th-accent to-th-secondary p-[1.5px]">
-                <MonogramAvatar className="w-full h-full rounded-full" textClassName="text-xs font-medium" />
+                <ProtectedAvatar className="w-full h-full rounded-full bg-th-bg" />
               </div>
               <span className="font-medium text-base text-th-text">
                 Rabia <span className="font-editorial text-lg text-th-accent-soft">Siddique</span>
