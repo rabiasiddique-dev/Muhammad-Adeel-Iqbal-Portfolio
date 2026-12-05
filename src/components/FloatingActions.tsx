@@ -43,7 +43,7 @@ export const FloatingActions: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         className="group flex items-center gap-2.5 pl-3.5 pr-4 py-3 rounded-full bg-th-surface/95 border border-emerald-500/40 hover:border-emerald-400 shadow-[0_10px_30px_-6px_rgba(16,185,129,0.3)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
-        title="Chat directly on WhatsApp"
+        title="Chat on WhatsApp"
         aria-label="Chat on WhatsApp"
       >
         <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white shrink-0">
@@ -51,7 +51,7 @@ export const FloatingActions: React.FC = () => {
           <WhatsAppAppIcon className="w-4 h-4 relative" />
         </span>
         <span className="hidden sm:inline text-xs font-medium text-th-text group-hover:text-th-positive transition-colors">
-          WhatsApp Direct
+          WhatsApp
         </span>
       </a>
     </div>

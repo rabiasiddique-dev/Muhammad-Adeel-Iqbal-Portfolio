@@ -5,16 +5,8 @@ import { CustomCursor } from './components/CustomCursor';
 import { CommandPalette } from './components/CommandPalette';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { BentoGrid } from './components/BentoGrid';
 import { ExperienceSection } from './components/ExperienceSection';
-import { ServicesMatrix } from './components/ServicesMatrix';
-import { ProjectsShowcase } from './components/ProjectsShowcase';
-import { InteractiveTerminal } from './components/InteractiveTerminal';
-import { PricingPackages } from './components/PricingPackages';
-import { RoiCalculator } from './components/RoiCalculator';
-import { WorkflowProcess } from './components/WorkflowProcess';
-import { Testimonials } from './components/Testimonials';
-import { FaqSection } from './components/FaqSection';
+import { QualificationsSection } from './components/QualificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
@@ -32,18 +24,15 @@ import {
   triggerThemeTransition
 } from './data/themes';
 
-const PALETTE_STORAGE_KEY = 'rabia-portfolio-palette-v3';
-const MODE_STORAGE_KEY = 'rabia-portfolio-mode-v3';
-const FONT_STORAGE_KEY = 'rabia-portfolio-font-v3';
-const REDUCED_MOTION_KEY = 'rabia-portfolio-reduced-motion';
-const HIGH_CONTRAST_KEY = 'rabia-portfolio-high-contrast';
+const PALETTE_STORAGE_KEY = 'adeel-portfolio-palette-v1';
+const MODE_STORAGE_KEY = 'adeel-portfolio-mode-v1';
+const FONT_STORAGE_KEY = 'adeel-portfolio-font-v1';
+const REDUCED_MOTION_KEY = 'adeel-portfolio-reduced-motion';
+const HIGH_CONTRAST_KEY = 'adeel-portfolio-high-contrast';
 
 export function App() {
-  const [selectedService, setSelectedService] = useState<string>('Full-Stack Custom Web Development');
-  const [selectedBudget, setSelectedBudget] = useState<string>('$500 - $1,500');
   const [profileOpen, setProfileOpen] = useState<boolean>(false);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
-  const [externalProjectId, setExternalProjectId] = useState<string | null>(null);
 
   const [palette, setPalette] = useState<ThemePaletteId>(() => {
     const urlTheme = parseThemeFromUrl();
@@ -163,23 +152,6 @@ export function App() {
     }
   };
 
-  const handleSelectService = (serviceName: string) => {
-    setSelectedService(serviceName);
-    handleContactClick();
-  };
-
-  const handleSelectPackage = (serviceName: string, budget: string) => {
-    setSelectedService(serviceName);
-    setSelectedBudget(budget);
-    handleContactClick();
-  };
-
-  const handleOpenProjectFromPalette = (projectId: string) => {
-    const elem = document.getElementById('projects');
-    if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-    setExternalProjectId(projectId);
-  };
-
   return (
     <div className="min-h-screen bg-th-bg text-th-text relative selection:bg-th-accent/25 selection:text-th-accent-soft font-sans font-normal transition-colors duration-300">
       {/* Slim Top Reading Progress Bar */}
@@ -210,7 +182,7 @@ export function App() {
       />
 
       {/* Main Content Flow */}
-      <main className="relative z-10">
+      <main className={`relative z-10 ${profileOpen ? 'print:hidden' : ''}`}>
         <Hero
           onContactClick={handleContactClick}
           onOpenProfile={() => setProfileOpen(true)}
@@ -227,39 +199,11 @@ export function App() {
           onToggleHighContrast={() => setHighContrast((prev) => !prev)}
         />
 
-        <BentoGrid onContactClick={handleContactClick} />
+        <ExperienceSection onOpenProfile={() => setProfileOpen(true)} />
 
-        <ExperienceSection
-          onContactClick={handleContactClick}
-          onOpenProfile={() => setProfileOpen(true)}
-        />
+        <QualificationsSection />
 
-        <ServicesMatrix onSelectService={handleSelectService} />
-
-        <ProjectsShowcase
-          externalProjectId={externalProjectId}
-          onClearExternalProject={() => setExternalProjectId(null)}
-        />
-
-        <InteractiveTerminal onContactClick={handleContactClick} />
-
-        <PricingPackages onSelectPackage={handleSelectPackage} />
-
-        <div id="roi">
-          <RoiCalculator onBookCall={handleContactClick} />
-        </div>
-
-        <WorkflowProcess />
-
-        <Testimonials />
-
-        <FaqSection />
-
-        <ContactSection
-          initialService={selectedService}
-          initialBudget={selectedBudget}
-          confettiColors={activeThemeObj.confettiColors}
-        />
+        <ContactSection confettiColors={activeThemeObj.confettiColors} />
       </main>
 
       {/* Footer */}
@@ -284,7 +228,7 @@ export function App() {
       {/* Floating WhatsApp & Back-to-Top Quick Actions (Bottom-Right) */}
       <FloatingActions />
 
-      {/* Printable Executive CV / Profile Modal */}
+      {/* Printable CV / Profile Modal */}
       <ProfileModal open={profileOpen} onClose={() => setProfileOpen(false)} />
 
       {/* Ctrl+K / Cmd+K Command Palette */}
@@ -303,7 +247,6 @@ export function App() {
         onToggleHighContrast={() => setHighContrast((prev) => !prev)}
         onRandomTheme={handleRandomTheme}
         onOpenProfile={() => setProfileOpen(true)}
-        onOpenProject={handleOpenProjectFromPalette}
       />
     </div>
   );

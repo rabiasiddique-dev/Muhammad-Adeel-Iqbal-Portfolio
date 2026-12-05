@@ -51,37 +51,36 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navLinks = [
-    { label: 'Expertise', href: '#about' },
+    { label: 'Summary', href: '#top' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Services', href: '#services' },
-    { label: 'Work', href: '#projects' },
-    { label: 'Packages', href: '#packages' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Skills & Education', href: '#qualifications' },
+    { label: 'Contact', href: '#contact' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 print:hidden ${scrolled
-        ? 'py-3 bg-th-bg/90 backdrop-blur-xl border-b border-th-border shadow-clean-sm'
-        : 'py-5 bg-transparent'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 print:hidden ${
+        scrolled
+          ? 'py-3 bg-th-bg/90 backdrop-blur-xl border-b border-th-border shadow-clean-sm'
+          : 'py-5 bg-transparent'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
           {/* Brand Mark */}
           <a
-            href="#"
+            href="#top"
             className="flex items-center gap-3 group focus:outline-none shrink-0"
           >
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-th-accent to-th-secondary p-[1.5px] shadow-clean-sm group-hover:scale-105 transition-transform duration-300">
-              <ProtectedAvatar className="w-full h-full rounded-full bg-th-bg" />
+              <ProtectedAvatar className="w-full h-full rounded-full" />
             </div>
             <div className="flex flex-col">
               <span className="font-medium text-[15px] tracking-tight text-th-text leading-snug">
-                Rabia <span className="font-editorial text-[17px] text-th-accent-soft">Siddique</span>
+                Muhammad Adeel <span className="font-editorial text-[17px] text-th-accent-soft">Iqbal</span>
               </span>
               <span className="text-[11px] text-th-muted font-normal">
-                Full-Stack &bull; Meta Ads &bull; Creative
+                Account Officer &bull; Finance &amp; ERP
               </span>
             </div>
           </a>
@@ -92,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.label}
                 href={link.href}
-                className="px-3 py-1.5 text-xs font-medium text-th-muted hover:text-th-text hover:bg-th-elevated rounded-full transition-all duration-200"
+                className="px-3.5 py-1.5 text-xs font-medium text-th-muted hover:text-th-text hover:bg-th-elevated rounded-full transition-all duration-200"
               >
                 {link.label}
               </a>
@@ -129,8 +128,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={onOpenProfile}
-              className="px-3 py-2 rounded-full border border-th-border bg-th-surface hover:border-th-accent/50 text-xs font-medium text-th-text flex items-center gap-1.5 transition-colors shadow-clean-sm"
-              title="View Executive CV / Profile"
+              className="px-3.5 py-2 rounded-full border border-th-border bg-th-surface hover:border-th-accent/50 text-xs font-medium text-th-text flex items-center gap-1.5 transition-colors shadow-clean-sm"
+              title="View & Print CV"
             >
               <FileText className="w-3.5 h-3.5 text-th-secondary" />
               <span>CV</span>
@@ -138,10 +137,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             <button
               onClick={onContactClick}
-              data-cursor="Let's Talk"
+              data-cursor="Contact"
               className="px-5 py-2.5 rounded-full text-xs font-medium text-th-accent-fg bg-th-accent hover:bg-th-accent-hover transition-all duration-200 shadow-violet-glow flex items-center gap-1.5"
             >
-              <span>Let’s Collaborate</span>
+              <span>Get in Touch</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -213,7 +212,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full py-2.5 rounded-full border border-th-border bg-th-inset text-xs font-medium text-th-text flex items-center justify-center gap-2"
               >
                 <FileText className="w-4 h-4 text-th-secondary" />
-                <span>View CV / Profile PDF</span>
+                <span>View / Print CV</span>
               </button>
               <a
                 href={PERSONAL_INFO.whatsapp}
@@ -231,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }}
                 className="w-full py-2.5 rounded-full bg-th-accent text-th-accent-fg font-medium text-xs flex items-center justify-center gap-2 shadow-violet-glow"
               >
-                <span>Let’s Collaborate</span>
+                <span>Get in Touch</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </div>

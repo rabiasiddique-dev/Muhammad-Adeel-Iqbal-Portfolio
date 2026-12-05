@@ -4,19 +4,18 @@ import {
   Search,
   X,
   Compass,
-  Layers,
-  Palette,
   Sun,
   Moon,
   Shuffle,
   FileText,
   Mail,
+  Phone,
   Type,
   Accessibility,
   ArrowRight,
   Command
 } from 'lucide-react';
-import { PERSONAL_INFO, PROJECTS_DATA } from '../data/portfolioData';
+import { PERSONAL_INFO } from '../data/portfolioData';
 import { FONT_PAIRINGS, FontPairingId, PORTFOLIO_THEMES, ThemeMode, ThemePaletteId } from '../data/themes';
 import { WhatsAppAppIcon } from './SocialIcons';
 
@@ -35,12 +34,11 @@ interface CommandPaletteProps {
   onToggleHighContrast: () => void;
   onRandomTheme: (coords?: { x: number; y: number }) => void;
   onOpenProfile: () => void;
-  onOpenProject: (projectId: string) => void;
 }
 
 interface CommandItem {
   id: string;
-  group: 'Navigation' | 'Quick Actions' | 'Projects' | 'Themes' | 'Typography';
+  group: 'Navigation' | 'Quick Actions' | 'Themes' | 'Typography';
   label: string;
   sublabel?: string;
   keywords: string;
@@ -64,7 +62,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleHighContrast,
   onRandomTheme,
   onOpenProfile,
-  onOpenProject,
 }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -88,19 +85,57 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const items = useMemo<CommandItem[]>(() => {
     const navItems: CommandItem[] = [
-      { id: 'nav-top', group: 'Navigation', label: 'Go to Top / Hero', sublabel: 'Overview & Role Cycler', keywords: 'hero top home start', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('top') },
-      { id: 'nav-about', group: 'Navigation', label: 'Core Capabilities (Bento Grid)', sublabel: 'Engineering, Ads, Studio & Live Clock', keywords: 'about expertise bento capabilities', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('about') },
-      { id: 'nav-exp', group: 'Navigation', label: 'Experience, Current Role & Education', sublabel: `${PERSONAL_INFO.currentRole} • ${PERSONAL_INFO.currentCompany}`, keywords: 'experience current role job time tech macmark khas tech education degree bzu', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('experience') },
-      { id: 'nav-services', group: 'Navigation', label: 'Services & Deliverables', sublabel: '4 Core Service Pillars', keywords: 'services matrix offerings', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('services') },
-      { id: 'nav-projects', group: 'Navigation', label: 'Live Projects & Case Studies', sublabel: `${PROJECTS_DATA.length} Deployed Works`, keywords: 'projects work portfolio case study', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('projects') },
-      { id: 'nav-terminal', group: 'Navigation', label: 'Interactive Studio Terminal', sublabel: 'CLI Skills Explorer', keywords: 'terminal cli console bash', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('terminal') },
-      { id: 'nav-packages', group: 'Navigation', label: 'Engagement Packages', sublabel: 'Transparent Pricing Tiers', keywords: 'pricing packages plans cost', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('packages') },
-      { id: 'nav-roi', group: 'Navigation', label: 'Meta Ads ROI Calculator', sublabel: 'Monthly ROAS Estimator', keywords: 'roi calculator meta ads budget', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('roi') },
-      { id: 'nav-faq', group: 'Navigation', label: 'Frequently Asked Questions', sublabel: 'Timelines, Ownership & Workflow', keywords: 'faq questions answers help', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('faq') },
-      { id: 'nav-contact', group: 'Navigation', label: 'Contact & Book Discovery Call', sublabel: 'Inquiry Form & WhatsApp Sync', keywords: 'contact hire email call slot', icon: <Compass className="w-4 h-4 text-th-accent-soft" />, action: () => jumpToSection('contact') },
+      {
+        id: 'nav-top',
+        group: 'Navigation',
+        label: 'Summary & Profile Overview',
+        sublabel: `${PERSONAL_INFO.name} • ${PERSONAL_INFO.currentRole}`,
+        keywords: 'hero top summary overview profile',
+        icon: <Compass className="w-4 h-4 text-th-accent-soft" />,
+        action: () => jumpToSection('top'),
+      },
+      {
+        id: 'nav-exp',
+        group: 'Navigation',
+        label: 'Work Experience',
+        sublabel: 'Rawal Poultry Feed, Genome Pharma, E-Back Office, OGDCL',
+        keywords: 'experience work rawal poultry genome pharmaceuticals e-back office radiant pepsi ogdcl',
+        icon: <Compass className="w-4 h-4 text-th-accent-soft" />,
+        action: () => jumpToSection('experience'),
+      },
+      {
+        id: 'nav-qual',
+        group: 'Navigation',
+        label: 'Skills, Education, Courses & Languages',
+        sublabel: "SAP S/4HANA, QuickBooks, BBA Hon's (Finance), Basic IT Literacy",
+        keywords: 'skills education bba finance bzu sap quickbooks eccountbook orbit erp courses languages urdu english',
+        icon: <Compass className="w-4 h-4 text-th-accent-soft" />,
+        action: () => jumpToSection('qualifications'),
+      },
+      {
+        id: 'nav-contact',
+        group: 'Navigation',
+        label: 'Contact Information',
+        sublabel: `${PERSONAL_INFO.phone} • ${PERSONAL_INFO.email}`,
+        keywords: 'contact email phone whatsapp rawalpindi',
+        icon: <Compass className="w-4 h-4 text-th-accent-soft" />,
+        action: () => jumpToSection('contact'),
+      },
     ];
 
     const actionItems: CommandItem[] = [
+      {
+        id: 'act-cv',
+        group: 'Quick Actions',
+        label: 'View / Print Curriculum Vitae (CV)',
+        sublabel: 'Full CV preview & Save as PDF',
+        keywords: 'cv resume print pdf view',
+        icon: <FileText className="w-4 h-4 text-th-secondary" />,
+        action: () => {
+          onClose();
+          onOpenProfile();
+        },
+      },
       {
         id: 'act-mode',
         group: 'Quick Actions',
@@ -120,36 +155,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         action: (coords) => onRandomTheme(coords),
       },
       {
-        id: 'act-cv',
-        group: 'Quick Actions',
-        label: 'View Interactive CV / Resume',
-        sublabel: 'Experience, Skills, Education & Print',
-        keywords: 'cv resume view profile',
-        icon: <FileText className="w-4 h-4 text-th-secondary" />,
-        action: () => {
-          onClose();
-          onOpenProfile();
-        },
-      },
-      {
-        id: 'act-cv-download',
-        group: 'Quick Actions',
-        label: 'Download CV (PDF File)',
-        sublabel: PERSONAL_INFO.cvFileName,
-        keywords: 'download cv resume pdf file',
-        icon: <FileText className="w-4 h-4 text-th-positive" />,
-        action: () => {
-          onClose();
-          const a = document.createElement('a');
-          a.href = PERSONAL_INFO.cvPdfUrl;
-          a.download = PERSONAL_INFO.cvFileName;
-          a.click();
-        },
-      },
-      {
         id: 'act-wa',
         group: 'Quick Actions',
-        label: 'Chat Directly on WhatsApp',
+        label: 'Message on WhatsApp',
         sublabel: PERSONAL_INFO.phoneFormatted,
         keywords: 'whatsapp chat message phone',
         icon: <WhatsAppAppIcon className="w-4 h-4 text-[#25D366]" />,
@@ -167,6 +175,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         icon: <Mail className="w-4 h-4 text-th-accent-soft" />,
         action: () => {
           navigator.clipboard.writeText(PERSONAL_INFO.email);
+          onClose();
+        },
+      },
+      {
+        id: 'act-phone',
+        group: 'Quick Actions',
+        label: 'Copy Phone Number',
+        sublabel: PERSONAL_INFO.phone,
+        keywords: 'copy phone number mobile call',
+        icon: <Phone className="w-4 h-4 text-th-positive" />,
+        action: () => {
+          navigator.clipboard.writeText(PERSONAL_INFO.phone);
           onClose();
         },
       },
@@ -191,19 +211,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         action: () => onToggleHighContrast(),
       },
     ];
-
-    const projectItems: CommandItem[] = PROJECTS_DATA.map((p) => ({
-      id: `proj-${p.id}`,
-      group: 'Projects',
-      label: p.title,
-      sublabel: `${p.categoryLabel} • ${p.metrics}`,
-      keywords: `${p.title} ${p.categoryLabel} ${p.tags.join(' ')}`,
-      icon: <Layers className="w-4 h-4 text-th-secondary" />,
-      action: () => {
-        onClose();
-        onOpenProject(p.id);
-      },
-    }));
 
     const fontItems: CommandItem[] = FONT_PAIRINGS.map((f) => ({
       id: `font-${f.id}`,
@@ -237,7 +244,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       };
     });
 
-    return [...actionItems, ...navItems, ...projectItems, ...fontItems, ...themeItems];
+    return [...actionItems, ...navItems, ...fontItems, ...themeItems];
   }, [
     currentMode,
     currentPalette,
@@ -251,13 +258,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onToggleReducedMotion,
     onToggleHighContrast,
     onOpenProfile,
-    onOpenProject,
     onClose,
   ]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return items.slice(0, 18);
+    if (!q) return items.slice(0, 16);
     return items.filter(
       (item) =>
         item.label.toLowerCase().includes(q) ||
@@ -267,14 +273,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     );
   }, [items, query]);
 
-  const groups = ['Quick Actions', 'Navigation', 'Projects', 'Typography', 'Themes'] as const;
+  const groups = ['Quick Actions', 'Navigation', 'Typography', 'Themes'] as const;
 
   return (
     <AnimatePresence>
       {open && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-[65] flex items-start justify-center pt-20 sm:pt-24 p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-[65] flex items-start justify-center pt-20 sm:pt-24 p-4 bg-black/60 backdrop-blur-sm print:hidden"
         >
           <motion.div
             onClick={(e) => e.stopPropagation()}
@@ -292,7 +298,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search projects, 24 themes, sections, fonts, or actions..."
+                placeholder="Search sections, CV actions, themes, or fonts..."
                 className="flex-1 bg-transparent border-none text-sm text-th-text placeholder-th-subtle focus:outline-none"
               />
               <kbd className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-th-surface border border-th-border text-[10px] font-mono text-th-muted">
@@ -300,22 +306,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               </kbd>
               <button
                 onClick={onClose}
-                className="p-1 rounded-full text-th-muted hover:text-th-text"
+                className="p-1.5 rounded-full hover:bg-th-elevated text-th-muted hover:text-th-text"
                 aria-label="Close command palette"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Results List */}
+            {/* Results */}
             <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
               {filtered.length === 0 ? (
-                <div className="py-12 text-center text-xs text-th-muted">
-                  No matching commands or themes found for "{query}".
+                <div className="py-12 text-center text-sm text-th-muted">
+                  No commands matched &ldquo;{query}&rdquo;. Try &ldquo;experience&rdquo;, &ldquo;cv&rdquo;, or &ldquo;theme&rdquo;.
                 </div>
               ) : (
                 groups.map((group) => {
-                  const groupItems = filtered.filter((item) => item.group === group);
+                  const groupItems = filtered.filter((i) => i.group === group);
                   if (groupItems.length === 0) return null;
                   return (
                     <div key={group} className="space-y-1">
@@ -325,19 +331,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       {groupItems.map((item) => (
                         <button
                           key={item.id}
-                          onClick={(e) => item.action({ x: e.clientX, y: e.clientY })}
-                          className={`w-full px-3 py-2.5 rounded-xl text-left flex items-center justify-between gap-3 transition-colors ${
+                          onClick={(e) =>
+                            item.action({ x: e.clientX, y: e.clientY })
+                          }
+                          className={`w-full px-3.5 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left transition-colors ${
                             item.active
-                              ? 'bg-th-accent/15 border border-th-accent/40'
-                              : 'hover:bg-th-inset border border-transparent'
+                              ? 'bg-th-accent/15 border border-th-accent/40 text-th-text'
+                              : 'hover:bg-th-inset text-th-text border border-transparent'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <span className="w-7 h-7 rounded-lg bg-th-inset border border-th-border flex items-center justify-center shrink-0">
+                            <div className="w-8 h-8 rounded-xl bg-th-inset border border-th-border flex items-center justify-center shrink-0">
                               {item.icon}
-                            </span>
+                            </div>
                             <div className="min-w-0">
-                              <div className="text-xs sm:text-sm font-medium text-th-text truncate">
+                              <div className="text-xs sm:text-sm font-medium truncate">
                                 {item.label}
                               </div>
                               {item.sublabel && (
@@ -347,14 +355,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                               )}
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            {item.active && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-th-accent text-th-accent-fg font-medium">
-                                Active
-                              </span>
-                            )}
-                            <ArrowRight className="w-3.5 h-3.5 text-th-subtle" />
-                          </div>
+                          <ArrowRight className="w-3.5 h-3.5 text-th-subtle shrink-0" />
                         </button>
                       ))}
                     </div>
@@ -364,15 +365,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             </div>
 
             {/* Footer Hint */}
-            <div className="px-5 py-2.5 bg-th-inset/80 border-t border-th-border flex items-center justify-between text-[11px] text-th-muted">
+            <div className="px-5 py-2.5 border-t border-th-border bg-th-inset/60 flex items-center justify-between text-[11px] text-th-muted">
               <span className="flex items-center gap-1.5">
                 <Command className="w-3 h-3 text-th-accent-soft" />
-                <span>Quick Command Studio</span>
+                <span>Quick Navigation &amp; Theme Switcher</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <Palette className="w-3 h-3 text-th-secondary" />
-                <span>{PORTFOLIO_THEMES.length} Light &amp; Dark Themes Ready</span>
-              </span>
+              <span>{filtered.length} commands</span>
             </div>
           </motion.div>
         </div>

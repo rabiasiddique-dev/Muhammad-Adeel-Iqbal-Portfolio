@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
@@ -10,57 +10,32 @@ import {
   MapPin,
   Clock,
   CheckCircle2,
-  ArrowRight,
-  Calendar
+  ArrowRight
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ProtectedAvatar } from './ProtectedAvatar';
-import {
-  VercelIcon,
-  GitHubAppIcon,
-  LinkedInAppIcon,
-  FacebookAppIcon,
-  WhatsAppAppIcon
-} from './SocialIcons';
+import { WhatsAppAppIcon } from './SocialIcons';
 
 interface ContactSectionProps {
-  initialService?: string;
-  initialBudget?: string;
   confettiColors?: string[];
 }
 
-const DISCOVERY_SLOTS = [
-  'Flexible / Any Time',
-  'Morning (10 AM – 1 PM PKT)',
-  'Afternoon (2 PM – 6 PM PKT)',
-  'Evening / UK-EU (7 PM – 10 PM PKT)',
-  'Late / US Overlap (10 PM – 12 AM PKT)',
+const INQUIRY_TOPICS = [
+  'Accounting & Finance Opportunity',
+  'Bookkeeping / ERP Operations',
+  'Interview Invitation',
+  'General Inquiry',
 ];
 
-const PREFERRED_DAYS = ['Within 24 Hours', 'This Week', 'Next Week'];
-
 export const ContactSection: React.FC<ContactSectionProps> = ({
-  initialService,
-  initialBudget,
   confettiColors = ['#8B5CF6', '#06B6D4', '#10B981', '#F472B6'],
 }) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    service: initialService || 'Full-Stack Custom Web Development',
-    budget: initialBudget || '$500 - $1,500',
-    callSlot: DISCOVERY_SLOTS[0],
-    preferredDay: PREFERRED_DAYS[0],
+    topic: INQUIRY_TOPICS[0],
     message: '',
   });
-
-  useEffect(() => {
-    setFormData((prev) => ({
-      ...prev,
-      service: initialService || prev.service,
-      budget: initialBudget || prev.budget,
-    }));
-  }, [initialService, initialBudget]);
 
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -83,7 +58,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     if (!formData.name || !formData.email || !formData.message) return;
 
     confetti({
-      particleCount: 75,
+      particleCount: 65,
       spread: 70,
       origin: { y: 0.65 },
       colors: confettiColors,
@@ -94,15 +69,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const buildWhatsAppUrl = () => {
     const lines = [
-      `Hi Rabia! I'd like to discuss a project.`,
+      `Assalam-o-Alaikum Adeel, I'd like to connect regarding: ${formData.topic}.`,
       formData.name ? `Name: ${formData.name}` : '',
       formData.email ? `Email: ${formData.email}` : '',
-      `Service: ${formData.service}`,
-      `Budget: ${formData.budget}`,
-      `Preferred Call: ${formData.preferredDay} • ${formData.callSlot}`,
-      formData.message ? `Brief: ${formData.message}` : '',
+      formData.message ? `Message: ${formData.message}` : '',
     ].filter(Boolean);
     return `${PERSONAL_INFO.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const buildMailtoUrl = () => {
+    const subject = `${formData.topic} — ${formData.name || 'Website Inquiry'}`;
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    return `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -111,50 +89,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-th-accent/10 border border-th-accent/30 text-th-accent-soft text-xs font-medium">
           <Mail className="w-3.5 h-3.5 text-th-secondary" />
-          <span>Get in Touch</span>
+          <span>Contact Information</span>
         </div>
         <h2 className="font-display text-3xl sm:text-5xl text-th-text tracking-[-0.025em]">
-          Let’s craft something{' '}
+          Let’s connect for{' '}
           <span className="font-editorial text-[1.06em] text-gradient-clear">
-            remarkable together.
+            accounting &amp; finance roles.
           </span>
         </h2>
         <p className="text-th-muted text-sm sm:text-base font-normal">
-          Looking for custom web development, Meta Ads growth, social page management, or Canva &amp; CapCut creative work? Connect directly with Rabia Siddique.
+          Reach out directly to {PERSONAL_INFO.name} via phone, email, or WhatsApp.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column */}
+        {/* Left Column: Direct Contact Cards */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="clean-card rounded-3xl p-6 sm:p-8 space-y-5 overflow-hidden">
-            {/* Studio Visual Cover Banner */}
-            <div className="relative h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-2 overflow-hidden border-b border-th-border">
-              <img
-                src="/images/studio/creative-studio.jpg"
-                alt="Rabia Siddique Creative & Engineering Studio"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
-              <div className="absolute bottom-3 left-6 right-6 flex items-center justify-between text-[11px] text-white font-medium">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  Available Worldwide
-                </span>
-                <span className="text-white/85">PKT (UTC +5)</span>
-              </div>
-            </div>
-
-            {/* Personal Contact Header with Protected Photo */}
+          <div className="clean-card rounded-3xl p-6 sm:p-8 space-y-5">
+            {/* Personal Contact Header */}
             <div className="flex items-center gap-4 pb-5 border-b border-th-border">
-              <ProtectedAvatar className="w-14 h-14 rounded-2xl border border-th-accent/40 shadow-clean-sm shrink-0" />
+              <ProtectedAvatar className="w-14 h-14 rounded-2xl border border-th-accent/40 shadow-clean-sm shrink-0 text-xl" />
               <div>
                 <h3 className="font-display text-xl text-th-text tracking-tight">
                   {PERSONAL_INFO.name}
                 </h3>
                 <p className="text-xs text-th-muted font-normal mt-0.5">
-                  Direct &amp; Prompt Communication
+                  {PERSONAL_INFO.currentRole} &bull; {PERSONAL_INFO.shortLocation}
                 </p>
               </div>
             </div>
@@ -172,10 +132,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div>
                   <div className="text-sm font-medium text-th-text group-hover:text-th-positive transition-colors">
-                    WhatsApp Chat
+                    WhatsApp Message
                   </div>
                   <div className="text-xs text-th-muted font-normal">
-                    {PERSONAL_INFO.phone} &bull; Fast reply
+                    {PERSONAL_INFO.phone}
                   </div>
                 </div>
               </div>
@@ -185,7 +145,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             {/* Direct Phone Call Card */}
             <div className="p-4 rounded-2xl bg-th-inset border border-th-border flex items-center justify-between gap-2">
               <a
-                href="tel:+923279605058"
+                href={PERSONAL_INFO.phoneHref}
                 className="flex items-center gap-3.5 min-w-0 group"
               >
                 <div className="w-10 h-10 rounded-full bg-th-surface border border-th-border flex items-center justify-center text-th-accent-soft shadow-clean-sm shrink-0">
@@ -193,7 +153,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] text-th-muted font-normal">
-                    Contact / Phone Number
+                    Phone Number
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-th-text group-hover:text-th-accent-soft transition-colors">
                     {PERSONAL_INFO.phone}
@@ -204,6 +164,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 onClick={handleCopyPhone}
                 className="p-2.5 rounded-full bg-th-surface hover:bg-th-elevated border border-th-border text-th-muted transition-colors shadow-clean-sm shrink-0"
                 title="Copy phone number"
+                aria-label="Copy phone number"
               >
                 {copiedPhone ? <Check className="w-4 h-4 text-th-positive" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -220,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] text-th-muted font-normal">
-                    Gmail Address
+                    Email Address
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-th-text truncate group-hover:text-th-secondary transition-colors">
                     {PERSONAL_INFO.email}
@@ -231,57 +192,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 onClick={handleCopyEmail}
                 className="p-2.5 rounded-full bg-th-surface hover:bg-th-elevated border border-th-border text-th-muted transition-colors shadow-clean-sm shrink-0"
                 title="Copy email address"
+                aria-label="Copy email address"
               >
                 {copiedEmail ? <Check className="w-4 h-4 text-th-positive" /> : <Copy className="w-4 h-4" />}
               </button>
             </div>
 
-            {/* Social & Developer Profiles */}
-            <div className="pt-3 border-t border-th-border space-y-2.5">
-              <div className="text-xs text-th-muted font-medium">
-                Verified Profiles &amp; Pages
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={PERSONAL_INFO.vercel}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-th-inset hover:bg-th-accent text-th-text hover:text-th-accent-fg border border-th-border transition-colors text-xs font-medium"
-                >
-                  <VercelIcon className="w-4 h-4 shrink-0" />
-                  <span>Vercel Projects</span>
-                </a>
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-th-inset hover:bg-th-accent text-th-text hover:text-th-accent-fg border border-th-border transition-colors text-xs font-medium"
-                >
-                  <GitHubAppIcon className="w-4 h-4 shrink-0" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-th-inset hover:bg-[#0A66C2] text-th-text hover:text-white border border-th-border hover:border-[#0A66C2] transition-colors text-xs font-medium"
-                >
-                  <LinkedInAppIcon className="w-4 h-4 text-[#0A66C2] shrink-0" />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={PERSONAL_INFO.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 p-2.5 rounded-xl bg-th-inset hover:bg-[#1877F2] text-th-text hover:text-white border border-th-border hover:border-[#1877F2] transition-colors text-xs font-medium"
-                >
-                  <FacebookAppIcon className="w-4 h-4 text-[#1877F2] shrink-0" />
-                  <span>Facebook Page</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Availability Meta */}
+            {/* Location Meta */}
             <div className="space-y-2.5 pt-3 border-t border-th-border text-xs text-th-muted font-normal">
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-th-accent-soft shrink-0" />
@@ -289,13 +206,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-th-secondary shrink-0" />
-                <span>{PERSONAL_INFO.timezone} &bull; Flexible Global Overlap</span>
+                <span>{PERSONAL_INFO.timezone}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Discovery Call + Proposal Form */}
+        {/* Right Column: Direct Message Form */}
         <div className="lg:col-span-7">
           <div className="clean-card rounded-3xl p-6 sm:p-10">
             {submitted ? (
@@ -308,12 +225,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <CheckCircle2 className="w-7 h-7" />
                 </div>
                 <h3 className="font-display text-2xl text-th-text">
-                  Inquiry received
+                  Message ready to send
                 </h3>
                 <p className="text-th-muted text-sm max-w-md mx-auto font-normal">
-                  Thank you, <span className="text-th-text font-medium">{formData.name}</span>. Rabia Siddique will review your brief ({formData.preferredDay} &bull; {formData.callSlot}) and reply within 24 hours.
+                  Thank you, <span className="text-th-text font-medium">{formData.name}</span>. You can send your inquiry directly to {PERSONAL_INFO.name} via Email or WhatsApp below.
                 </p>
                 <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={buildMailtoUrl()}
+                    className="px-6 py-2.5 rounded-full bg-th-accent text-th-accent-fg text-xs font-medium flex items-center gap-2 hover:bg-th-accent-hover transition-colors"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send via Email App</span>
+                  </a>
                   <a
                     href={buildWhatsAppUrl()}
                     target="_blank"
@@ -321,7 +245,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     className="px-6 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
                   >
                     <WhatsAppAppIcon className="w-4 h-4" />
-                    <span>Also Send on WhatsApp</span>
+                    <span>Send via WhatsApp</span>
                   </a>
                   <button
                     onClick={() => {
@@ -329,16 +253,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       setFormData({
                         name: '',
                         email: '',
-                        service: 'Full-Stack Custom Web Development',
-                        budget: '$500 - $1,500',
-                        callSlot: DISCOVERY_SLOTS[0],
-                        preferredDay: PREFERRED_DAYS[0],
+                        topic: INQUIRY_TOPICS[0],
                         message: '',
                       });
                     }}
                     className="px-6 py-2.5 rounded-full bg-th-inset border border-th-border text-xs font-medium text-th-text hover:bg-th-elevated"
                   >
-                    Send Another Inquiry
+                    Reset Form
                   </button>
                 </div>
               </motion.div>
@@ -354,7 +275,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Sarah Al-Mansoor"
+                      placeholder="Enter your full name"
                       className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text placeholder-th-subtle focus:outline-none focus:border-th-accent transition-colors font-normal"
                     />
                   </div>
@@ -368,80 +289,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="sarah@brand.com"
+                      placeholder="name@company.com"
                       className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text placeholder-th-subtle focus:outline-none focus:border-th-accent transition-colors font-normal"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-th-text/85">
-                      Primary Service Needed
-                    </label>
-                    <select
-                      value={formData.service}
-                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text focus:outline-none focus:border-th-accent transition-colors font-normal"
-                    >
-                      <option value="Full-Stack Custom Web Development">Full-Stack Custom Web Development</option>
-                      <option value="Meta Ads & Growth Marketing">Meta Ads &amp; Paid Growth Marketing</option>
-                      <option value="Social Media Page & Client Management">Social Media Page &amp; Client Management</option>
-                      <option value="Creative Visuals & Video Content (Canva / CapCut)">Creative Visuals &amp; Video Content (Canva / CapCut)</option>
-                      <option value="All-in-One Web + Growth Package">All-in-One Web + Growth Package</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-th-text/85">
-                      Estimated Budget
-                    </label>
-                    <select
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text focus:outline-none focus:border-th-accent transition-colors font-normal"
-                    >
-                      <option value="< $500">&lt; $500</option>
-                      <option value="$500 - $1,500">$500 - $1,500</option>
-                      <option value="$1,500 - $3,000">$1,500 - $3,000</option>
-                      <option value="$3,000+">$3,000+ (Full Retainer)</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* 15-Min Discovery Call Slot Picker */}
-                <div className="p-4 rounded-2xl bg-th-inset/70 border border-th-border space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-th-text flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-th-secondary" />
-                      15-Min Discovery Call Window
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {PREFERRED_DAYS.map((day) => (
-                        <button
-                          key={day}
-                          type="button"
-                          onClick={() => setFormData({ ...formData, preferredDay: day })}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-medium border transition-colors ${
-                            formData.preferredDay === day
-                              ? 'bg-th-accent text-th-accent-fg border-th-accent'
-                              : 'bg-th-surface border-th-border text-th-muted hover:text-th-text'
-                          }`}
-                        >
-                          {day}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-th-text/85">
+                    Subject / Inquiry Type
+                  </label>
                   <select
-                    value={formData.callSlot}
-                    onChange={(e) => setFormData({ ...formData, callSlot: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-th-surface border border-th-border text-xs text-th-text focus:outline-none focus:border-th-accent"
+                    value={formData.topic}
+                    onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
+                    className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text focus:outline-none focus:border-th-accent transition-colors font-normal"
                   >
-                    {DISCOVERY_SLOTS.map((slot) => (
-                      <option key={slot} value={slot}>
-                        {slot}
+                    {INQUIRY_TOPICS.map((topic) => (
+                      <option key={topic} value={topic}>
+                        {topic}
                       </option>
                     ))}
                   </select>
@@ -449,14 +314,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-medium text-th-text/85">
-                    Project Brief &amp; Goals *
+                    Message *
                   </label>
                   <textarea
                     rows={4}
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Share a quick overview of your product, brand goals, or timeline..."
+                    placeholder="Write your message or role details..."
                     className="w-full px-4 py-3 rounded-2xl bg-th-inset border border-th-border text-sm text-th-text placeholder-th-subtle focus:outline-none focus:border-th-accent transition-colors font-normal"
                   />
                 </div>
@@ -466,7 +331,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     type="submit"
                     className="flex-1 py-3.5 rounded-full bg-th-accent hover:bg-th-accent-hover text-th-accent-fg font-medium text-sm flex items-center justify-center gap-2 transition-colors shadow-violet-glow"
                   >
-                    <span>Send Project Inquiry</span>
+                    <span>Prepare Message</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
@@ -475,10 +340,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-6 py-3.5 rounded-full bg-emerald-500/15 hover:bg-[#25D366] text-th-positive hover:text-white border border-emerald-500/40 font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
-                    title="Send this pre-filled brief directly via WhatsApp"
+                    title="Send directly via WhatsApp"
                   >
                     <WhatsAppAppIcon className="w-4 h-4" />
-                    <span>Send Brief on WhatsApp</span>
+                    <span>Send on WhatsApp</span>
                   </a>
                 </div>
               </form>
