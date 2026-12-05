@@ -105,7 +105,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Direct Contact Cards */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="clean-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div className="clean-card rounded-3xl p-6 sm:p-8 space-y-5 overflow-hidden">
+            {/* Visual Header Cover Banner */}
+            <div className="relative h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-2 overflow-hidden border-b border-th-border">
+              <img
+                src={PERSONAL_INFO.heroBg}
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-th-accent/75 via-th-accent-hover/65 to-th-secondary/70" />
+              <div className="absolute bottom-3 left-6 right-6 flex items-center justify-between text-[11px] text-white font-medium">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  {PERSONAL_INFO.shortLocation}
+                </span>
+                <span className="text-white/90">{PERSONAL_INFO.timezone}</span>
+              </div>
+            </div>
+
             {/* Personal Contact Header */}
             <div className="flex items-center gap-4 pb-5 border-b border-th-border">
               <ProtectedAvatar className="w-14 h-14 rounded-2xl border border-th-accent/40 shadow-clean-sm shrink-0 text-xl" />

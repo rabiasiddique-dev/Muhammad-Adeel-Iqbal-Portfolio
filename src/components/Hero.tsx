@@ -32,6 +32,7 @@ interface HeroProps {
 }
 
 const KINETIC_ROLES = [
+  'Finance Assistant',
   'Account Officer',
   'Account Assistant',
   'Bookkeeper (QuickBooks)',
@@ -44,10 +45,10 @@ const MARQUEE_ITEMS = [
   'EccountBook ERP',
   'Orbit ERP',
   'Microsoft Office & Excel',
-  'Monthly Bank Reconciliation',
+  'Period-End Closing & Audit Support',
+  'Petty Cash & Cash Books',
   'Accounts Payable (A/P) & Receivable (A/R)',
-  'Bank & Cash Payment Vouchers',
-  'Factory & Godown Sales Invoicing',
+  'Monthly Bank Reconciliation',
   'Asset & Condemnation Valuation',
 ];
 
@@ -236,7 +237,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </div>
                 <span
                   className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-th-surface"
-                  title="Currently working as Account Officer"
+                  title="Currently working as Finance Assistant"
                 />
               </div>
 

@@ -12,6 +12,7 @@ import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { ProfileModal } from './components/ProfileModal';
 import { ThemeSwitcher } from './components/ThemeSwitcher';
+import { PERSONAL_INFO } from './data/portfolioData';
 import {
   applyFontPairing,
   applyThemeTokens,
@@ -154,13 +155,26 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-th-bg text-th-text relative selection:bg-th-accent/25 selection:text-th-accent-soft font-sans font-normal transition-colors duration-300">
+      {/* Subtle Full-Page Architectural Background Image */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden print:hidden"
+      >
+        <img
+          src={PERSONAL_INFO.heroBg}
+          alt=""
+          className="w-full h-full object-cover opacity-[0.42] dark:opacity-[0.14] scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-th-bg/35 via-th-bg/65 to-th-bg" />
+      </div>
+
       {/* Slim Top Reading Progress Bar */}
       <ScrollProgress />
 
       {/* Desktop Morphing Cursor */}
       <CustomCursor disabled={reducedMotion} />
 
-      {/* Theme-Aware Ambient Background with Interactive Spotlight */}
+      {/* Theme-Aware Ambient Particles */}
       <ParticleBackground />
 
       {/* Navigation */}

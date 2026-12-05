@@ -80,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Muhammad Adeel <span className="font-editorial text-[17px] text-th-accent-soft">Iqbal</span>
               </span>
               <span className="text-[11px] text-th-muted font-normal">
-                Account Officer &bull; Finance &amp; ERP
+                Finance Assistant &bull; SAP &amp; ERP
               </span>
             </div>
           </a>

@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-th-muted leading-relaxed font-normal">
-              Account Officer &bull; BBA Hon&apos;s (Finance) &bull; SAP S/4HANA, QuickBooks Desktop, EccountBook ERP &amp; Orbit ERP.
+              Finance Assistant at Mari Energies Limited. &bull; BBA Hon&apos;s (Finance) &bull; SAP S/4HANA, QuickBooks Desktop, EccountBook ERP &amp; Orbit ERP.
             </p>
             <div className="text-xs text-th-muted pt-1">
               {PERSONAL_INFO.phone} &bull; {PERSONAL_INFO.email} &bull; {PERSONAL_INFO.shortLocation}

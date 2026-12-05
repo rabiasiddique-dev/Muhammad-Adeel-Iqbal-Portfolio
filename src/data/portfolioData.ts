@@ -11,10 +11,12 @@ export const PERSONAL_INFO = {
   firstName: 'Muhammad Adeel',
   lastName: 'Iqbal',
   monogram: 'AI',
-  role: 'Account Officer • Accounting & Finance Professional',
-  currentRole: 'Account Officer',
-  currentCompany: 'Rawal Poultry Feed Pvt Ltd.',
-  currentPeriod: '11/2025 – Present',
+  avatar: '/images/adeel-profile.jpg',
+  heroBg: '/images/hero-finance-bg.jpg',
+  role: 'Finance Assistant • Accounting & ERP Specialist',
+  currentRole: 'Finance Assistant',
+  currentCompany: 'Mari Energies Limited.',
+  currentPeriod: '07/2026 – Present',
   summary:
     "I am seeking a position in an organization with a professional working environment in which I can utilize my skills, abilities, and knowledge in the accounting field to ensure the organization's success and provide opportunities for my career growth.",
   location: 'Shamsabad, Rawalpindi, Pakistan',
@@ -26,27 +28,27 @@ export const PERSONAL_INFO = {
   phoneFormatted: '+92 315 6062204',
   whatsapp: 'https://wa.me/923156062204',
   stats: [
-    { label: 'Work Roles', value: '5', highlight: 'Accounting & Finance' },
-    { label: 'ERP & Accounting Tools', value: '5', highlight: 'SAP, QuickBooks & ERPs' },
-    { label: 'Degree', value: 'BBA (Hons)', highlight: 'Finance • BZU' },
-    { label: 'Current Role', value: 'Account Officer', highlight: 'Rawal Poultry Feed' }
+    { label: 'Current Role', value: 'Finance Assistant', highlight: 'Mari Energies Limited.' },
+    { label: 'Industry Roles', value: '6 Roles', highlight: 'Oil & Gas, Pharma, Feed' },
+    { label: 'ERP & Software', value: '5 Tools', highlight: 'SAP, QuickBooks & ERPs' },
+    { label: 'Qualification', value: 'BBA (Hons)', highlight: 'Finance • BZU' }
   ]
 };
 
 export const COMPETENCY_CARDS: CompetencyCard[] = [
   {
-    id: 'factory-accounting',
+    id: 'mari-finance',
     index: '01',
-    label: 'Factory & Sales Accounting',
-    title: 'Inventory, Production & Invoicing',
-    metric: '11/2025–Now',
-    metricSub: 'Rawal Poultry Feed',
+    label: 'Energy & Seismic Finance',
+    title: 'SAP, Closing & Audit Support',
+    metric: '07/2026–Now',
+    metricSub: 'Mari Energies Limited.',
     summary:
-      'Managing stock verification across macro, micro, and feed materials alongside daily Excel production reports and factory/godown sales invoicing.',
+      'Managing seismic crew petty cash, expense claims, SAP/ERP financial entries, period-end closings, and audit documentation.',
     highlights: [
-      'Stock verification of macro, micro & feed materials',
-      'Maintaining production reports using Excel',
-      'Factory & godown sales invoice verification and creation'
+      'Crew expenses, petty cash & daily cash records',
+      'SAP/ERP transaction processing & Excel ledgers',
+      'Monthly, quarterly, half-year & annual closing support'
     ]
   },
   {
@@ -57,33 +59,33 @@ export const COMPETENCY_CARDS: CompetencyCard[] = [
     metric: 'A/P & A/R',
     metricSub: 'Monthly Reconciliations',
     summary:
-      'Hands-on preparation of Bank and Cash Payment Vouchers, vendor bill processing, ledger reconciliations, and monthly bank reconciliations.',
+      'Hands-on preparation of Bank and Cash Payment Vouchers, vendor bill verification, ledger reconciliations, and monthly bank reconciliations.',
     highlights: [
       'Bank & Cash Payment Vouchers preparation',
-      'Vendor payments & ledger reconciliations',
+      'Vendor bills, fuel bills & ledger reconciliations',
       'Monthly bank reconciliations & ERP updates'
     ]
   },
   {
-    id: 'erp-systems',
+    id: 'factory-accounting',
     index: '03',
-    label: 'ERP & Bookkeeping Systems',
-    title: 'Multi-Platform Financial Tools',
-    metric: '5 Tools',
-    metricSub: 'ERP & Office Suite',
+    label: 'Factory & Distribution Accounts',
+    title: 'Inventory, Production & Invoicing',
+    metric: 'ERP + Excel',
+    metricSub: 'Operations & Sales',
     summary:
-      'Practical operational command of enterprise and bookkeeping software to maintain accurate general ledgers, receipts, and financial records.',
+      'Stock verification of macro, micro, and feed materials, Excel production reporting, and factory/godown sales invoice verification.',
     highlights: [
-      'SAP S/4HANA & QuickBooks Desktop',
-      'EccountBook ERP & Orbit ERP',
-      'Microsoft Office & Excel reporting'
+      'Macro, micro & feed material stock verification',
+      'Excel production reporting & godown invoicing',
+      'QuickBooks A/P, A/R & payment receipt alignment'
     ]
   },
   {
     id: 'asset-valuation',
     index: '04',
     label: 'Asset Valuation & Settlement',
-    title: 'OGDCL Corporate Finance Internships',
+    title: 'OGDCL Corporate Finance',
     metric: '2 Terms',
     metricSub: 'OGDCL Islamabad',
     summary:
@@ -98,12 +100,31 @@ export const COMPETENCY_CARDS: CompetencyCard[] = [
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
+    id: 'exp-mari',
+    role: 'Finance Assistant',
+    company: 'Mari Energies Limited.',
+    period: '07/2026 – Present',
+    location: 'Pakistan',
+    current: true,
+    bullets: [
+      'Preparation and processing of crew expenses, invoices, and payments.',
+      'Maintaining petty cash and daily cash records at seismic crew.',
+      'Processing vendor invoices and employee expense claims in accordance with company policies.',
+      'Verification of vendor bills, fuel bills, service invoices, and supporting documents.',
+      'Data entry and financial transaction processing in SAP/ERP systems.',
+      'Maintaining accurate financial records in SAP and Microsoft Excel.',
+      'Assisting in monthly, quarterly, half year and annual closing activities and budget monitoring.',
+      'Coordination with vendors, crew departments, and head office finance teams.',
+      'Maintaining cash books, expense registers, and financial documentation.',
+      'Assisting in audit requirements by providing supporting financial records and reports.'
+    ]
+  },
+  {
     id: 'exp-rawal',
     role: 'Account Officer',
     company: 'Rawal Poultry Feed Pvt Ltd.',
-    period: '11/2025 – Present',
+    period: '11/2025 – 06/2026',
     location: 'Rawalpindi, Pakistan',
-    current: true,
     bullets: [
       'Stock verification of macro, micro, and feed materials.',
       'Maintaining production reports using Excel.',
@@ -133,7 +154,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: '05/2025 – 08/2025',
     location: 'Rawalpindi, Pakistan',
     bullets: [
-      'Managed comprehensive accounting tasks using QuickBooks, ensuring smooth, accurate financial operations.',
+      'Managed comprehensive accounting tasks using QuickBooks, ensuring smooth accurate financial operations.',
       'Efficiently processed vendor bills, performed vendor ledger reconciliation, and managed accounts payable (A/P) and accounts receivable (A/R).',
       'Accurately managed sales invoices and processed payment receipts, making sure everything aligned perfectly with the corresponding transactions.'
     ]
@@ -198,15 +219,15 @@ export const SKILL_GROUPS_DATA: SkillGroup[] = [
   },
   {
     id: 'sk-accounting',
-    label: 'Accounting & Finance Operations',
+    label: 'Core Finance & Accounting',
     items: [
-      'Accounts Payable (A/P)',
-      'Accounts Receivable (A/R)',
-      'Monthly Bank Reconciliation',
+      'SAP/ERP Financial Entries',
+      'Petty Cash & Cash Books',
+      'Closing & Budget Monitoring',
+      'Audit Support & Documentation',
+      'Accounts Payable (A/P) & Receivable (A/R)',
       'Bank & Cash Payment Vouchers',
-      'Vendor Ledger Reconciliation',
-      'Sales & Godown Invoicing',
-      'Stock Verification & Production Reports',
+      'Monthly Bank Reconciliation',
       'Asset & Condemnation Valuation'
     ]
   }

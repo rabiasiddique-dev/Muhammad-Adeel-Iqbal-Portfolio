@@ -7,7 +7,7 @@ interface ProtectedAvatarProps {
 }
 
 /**
- * Renders a refined monogram badge for Muhammad Adeel Iqbal.
+ * Renders Muhammad Adeel Iqbal's profile portrait cleanly.
  */
 export const ProtectedAvatar: React.FC<ProtectedAvatarProps> = ({
   className = 'w-full h-full',
@@ -15,11 +15,14 @@ export const ProtectedAvatar: React.FC<ProtectedAvatarProps> = ({
 }) => {
   return (
     <div
-      role="img"
-      aria-label={alt}
-      className={`relative overflow-hidden select-none flex items-center justify-center bg-gradient-to-br from-th-accent via-th-accent-hover to-th-secondary text-th-accent-fg font-display font-medium tracking-tight ${className}`}
+      className={`relative overflow-hidden select-none bg-th-inset ${className}`}
     >
-      <span className="text-sm sm:text-base">{PERSONAL_INFO.monogram}</span>
+      <img
+        src={PERSONAL_INFO.avatar}
+        alt={alt}
+        className="w-full h-full object-cover object-[50%_18%]"
+        draggable={false}
+      />
     </div>
   );
 };
