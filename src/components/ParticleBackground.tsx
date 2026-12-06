@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { PERSONAL_INFO } from '../data/portfolioData';
 
 export const ParticleBackground: React.FC = () => {
   const [cursor, setCursor] = useState({ x: 50, y: 20 });
@@ -23,13 +24,13 @@ export const ParticleBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-th-bg transition-colors duration-300">
-      {/* Atmospheric Abstract Architectural Background Image */}
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-th-bg transition-colors duration-300 print:hidden">
+      {/* Corporate Architecture Background Image */}
       <img
-        src="/images/studio/hero-bg-abstract.jpg"
+        src={PERSONAL_INFO.heroBg}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] dark:opacity-[0.16] transition-opacity duration-500 select-none"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-[0.18] dark:opacity-[0.18] transition-opacity duration-500 select-none"
       />
 
       {/* Theme-Colored Atmospheric Gradient Veil */}
@@ -37,7 +38,7 @@ export const ParticleBackground: React.FC = () => {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgb(var(--th-bg) / 0.35) 0%, rgb(var(--th-bg) / 0.72) 55%, rgb(var(--th-bg) / 0.92) 100%)',
+            'linear-gradient(180deg, rgb(var(--th-bg) / 0.50) 0%, rgb(var(--th-bg) / 0.80) 55%, rgb(var(--th-bg) / 0.94) 100%)',
         }}
       />
 

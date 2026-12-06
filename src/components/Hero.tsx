@@ -81,6 +81,20 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section id="top" className="relative pt-32 pb-10 px-4 sm:px-6 lg:px-8 overflow-x-clip">
+      {/* Executive Corporate Architecture Hero Backdrop */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[760px] pointer-events-none select-none overflow-hidden"
+      >
+        <img
+          src={PERSONAL_INFO.heroBg}
+          alt=""
+          className="w-full h-full object-cover object-center opacity-[0.22] dark:opacity-[0.26]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-th-bg/92 via-th-bg/75 to-th-bg/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-th-bg/50 via-transparent to-th-bg" />
+      </div>
+
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Main Asymmetric Editorial Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-4 pb-16">
@@ -232,8 +246,8 @@ export const Hero: React.FC<HeroProps> = ({
             {/* Executive Profile Card */}
             <div className="clean-card rounded-3xl p-4 sm:p-5 flex items-center gap-4">
               <div className="relative shrink-0">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-th-accent/40 shadow-clean-sm">
-                  <ProtectedAvatar className="w-full h-full text-2xl" />
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden ring-2 ring-th-accent/35 border border-th-surface shadow-clean-md">
+                  <ProtectedAvatar className="w-full h-full" />
                 </div>
                 <span
                   className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-th-surface"
@@ -286,6 +300,45 @@ export const Hero: React.FC<HeroProps> = ({
                     </a>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Visual Finance Domain Strip */}
+            <div className="clean-card rounded-3xl p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-medium text-th-muted">
+                  Finance &amp; ERP Focus Areas
+                </span>
+                <a
+                  href="#experience"
+                  className="text-[11px] font-medium text-th-accent-soft hover:opacity-80 flex items-center gap-1"
+                >
+                  <span>Explore 6 Roles</span>
+                  <ArrowRight className="w-3 h-3" />
+                </a>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { src: PERSONAL_INFO.accountingBg, title: 'SAP & Closing', href: '#experience' },
+                  { src: PERSONAL_INFO.strategyBg, title: 'Audit & Reports', href: '#experience' },
+                  { src: PERSONAL_INFO.officeBg, title: 'ERP Systems', href: '#qualifications' },
+                ].map((thumb) => (
+                  <a
+                    key={thumb.title}
+                    href={thumb.href}
+                    className="group relative h-20 rounded-xl overflow-hidden border border-th-border bg-th-inset"
+                  >
+                    <img
+                      src={thumb.src}
+                      alt={thumb.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                    <span className="absolute bottom-1.5 left-2 text-[10px] font-medium text-white truncate right-2">
+                      {thumb.title}
+                    </span>
+                  </a>
+                ))}
               </div>
             </div>
 

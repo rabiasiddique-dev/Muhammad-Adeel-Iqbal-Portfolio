@@ -107,14 +107,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <div className="lg:col-span-5 space-y-5">
           <div className="clean-card rounded-3xl p-6 sm:p-8 space-y-5 overflow-hidden">
             {/* Visual Header Cover Banner */}
-            <div className="relative h-28 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-2 overflow-hidden border-b border-th-border">
+            <div className="relative h-32 -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-2 overflow-hidden border-b border-th-border">
               <img
-                src={PERSONAL_INFO.heroBg}
-                alt=""
-                aria-hidden="true"
+                src={PERSONAL_INFO.officeBg}
+                alt="Corporate Finance Office"
                 className="w-full h-full object-cover"
+                loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-th-accent/75 via-th-accent-hover/65 to-th-secondary/70" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
               <div className="absolute bottom-3 left-6 right-6 flex items-center justify-between text-[11px] text-white font-medium">
                 <span className="flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />

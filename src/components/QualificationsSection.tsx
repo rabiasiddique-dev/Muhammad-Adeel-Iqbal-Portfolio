@@ -12,6 +12,7 @@ import {
   COURSES_DATA,
   EDUCATION_DATA,
   LANGUAGES_DATA,
+  PERSONAL_INFO,
   SKILL_GROUPS_DATA
 } from '../data/portfolioData';
 
@@ -39,25 +40,36 @@ export const QualificationsSection: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Skills & Accounting Operations */}
+        {/* Skills & Accounting Operations with Editorial Photo Header */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.35 }}
-          className="lg:col-span-7 clean-card rounded-3xl p-6 sm:p-8 space-y-6"
+          className="lg:col-span-7 clean-card rounded-3xl overflow-hidden flex flex-col justify-between"
         >
-          <div className="flex items-center justify-between gap-2 pb-4 border-b border-th-border">
-            <div className="flex items-center gap-2.5 text-th-text font-medium text-sm sm:text-base">
-              <div className="w-9 h-9 rounded-xl bg-th-accent/15 border border-th-accent/30 flex items-center justify-center text-th-accent-soft">
-                <Layers className="w-4 h-4" />
+          {/* Visual Cover Strip */}
+          <div className="relative h-36 overflow-hidden border-b border-th-border">
+            <img
+              src={PERSONAL_INFO.accountingBg}
+              alt="Accounting and ERP Systems"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+            <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-white">
+              <div className="flex items-center gap-2.5 font-medium text-sm sm:text-base">
+                <div className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
+                  <Layers className="w-4 h-4" />
+                </div>
+                <span>Skills &amp; Software Proficiency</span>
               </div>
-              <span>Skills &amp; Software Proficiency</span>
+              <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
+                5 Core Tools
+              </span>
             </div>
-            <span className="text-[11px] text-th-muted">CV Skills</span>
           </div>
 
-          <div className="space-y-6">
+          <div className="p-6 sm:p-8 space-y-6 flex-1">
             {SKILL_GROUPS_DATA.map((group) => (
               <div key={group.id} className="space-y-3">
                 <div className="text-xs font-medium uppercase tracking-wider text-th-secondary">
@@ -80,22 +92,30 @@ export const QualificationsSection: React.FC = () => {
 
         {/* Education, Courses & Languages */}
         <div className="lg:col-span-5 space-y-6">
-          {/* Education */}
+          {/* Education with Photographic Accent */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.35, delay: 0.06 }}
-            className="clean-card rounded-3xl p-6 sm:p-7 space-y-4"
+            className="clean-card rounded-3xl overflow-hidden"
           >
-            <div className="flex items-center gap-2.5 text-th-text font-medium text-sm sm:text-base">
-              <div className="w-9 h-9 rounded-xl bg-th-accent/15 border border-th-accent/30 flex items-center justify-center text-th-accent-soft">
-                <GraduationCap className="w-4 h-4" />
+            <div className="relative h-24 overflow-hidden border-b border-th-border">
+              <img
+                src={PERSONAL_INFO.strategyBg}
+                alt="Finance Education"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20" />
+              <div className="absolute bottom-3 left-6 flex items-center gap-2.5 text-white font-medium text-sm sm:text-base">
+                <div className="w-8 h-8 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
+                  <GraduationCap className="w-4 h-4" />
+                </div>
+                <span>Education</span>
               </div>
-              <span>Education</span>
             </div>
 
-            <div className="space-y-3">
+            <div className="p-6 space-y-3">
               {EDUCATION_DATA.map((edu) => (
                 <div
                   key={edu.id}
@@ -123,9 +143,8 @@ export const QualificationsSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Courses & Languages Grid */}
+          {/* Courses & Languages */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
-            {/* Courses */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -155,7 +174,6 @@ export const QualificationsSection: React.FC = () => {
               ))}
             </motion.div>
 
-            {/* Languages */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
